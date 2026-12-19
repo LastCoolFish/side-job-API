@@ -1,0 +1,15 @@
+services:
+  api:
+    build: .
+    env_file: .env
+    ports:
+      - "${API_HOST_PORT:-8000}:${APP_PORT:-8000}"
+    volumes:
+      - ./logs:/srv/logs
+    networks:
+      - side_job_network
+    restart: unless-stopped
+
+networks:
+  side_job_network:
+    external: true
