@@ -17,6 +17,7 @@ from .BaseModels import BaseModel
 from .enums import MessageEventKind, enum_type
 
 if TYPE_CHECKING:
+    from .OpenRouterRequestModel import OpenRouterRequestModel
     from .TelegramMessageModel import TelegramMessageModel
 
 
@@ -58,4 +59,7 @@ class TelegramMessageEventModel(BaseModel):
 
     message: Mapped["TelegramMessageModel"] = relationship(
         back_populates="events", lazy="raise"
+    )
+    requests: Mapped[list["OpenRouterRequestModel"]] = relationship(
+        back_populates="event", lazy="raise", passive_deletes="all"
     )

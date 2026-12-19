@@ -12,7 +12,7 @@ from app.db.session import get_session
 
 def test_mappers():
     configure_mappers()
-    assert len(Base.metadata.tables) == 20
+    assert len(Base.metadata.tables) == 21
     for mapper in Base.registry.mappers:
         for link in mapper.relationships:
             assert link.lazy == "raise"

@@ -2,6 +2,7 @@ from .AddressModel import AddressModel
 from .BaseModels import Base
 from .ContactModel import ContactModel
 from .CustomerModel import CustomerModel
+from .OpenRouterRateLimitModel import OpenRouterRateLimitModel
 from .OpenRouterRequestModel import OpenRouterRequestModel
 from .PhotoModel import PhotoModel
 from .ProfileModel import ProfileModel
@@ -25,6 +26,7 @@ __all__ = [
     "Base",
     "ContactModel",
     "CustomerModel",
+    "OpenRouterRateLimitModel",
     "OpenRouterRequestModel",
     "PhotoModel",
     "ProfileModel",
